@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Giver: PEE Paragraph Activity</title>
+    <style>
+        :root {
+            --primary: #4F46E5; /* Indigo */
+            --secondary: #4338ca;
+            --accent: #F43F5E; /* Rose */
+            --bg: #F3F4F6;
+            --text: #1F2937;
+            --card-bg: #ffffff;
+            --border: #E5E7EB;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header Styling */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 { margin: 0; font-size: 2.5rem; letter-spacing: -0.025em; }
+        .subtitle { font-size: 1.25rem; opacity: 0.9; margin-top: 10px; font-weight: 300; }
+
+        /* Intro Card */
+        .intro-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            border-left: 6px solid var(--accent);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-card h3 { margin-top: 0; color: var(--primary); }
+
+        .badge-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .badge span { margin-right: 8px; font-size: 1.2em; }
+        .badge-p { background: #EEF2FF; color: #4F46E5; border: 1px solid #C7D2FE; }
+        .badge-e { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+        .badge-x { background: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3; }
+
+        /* Section Styling */
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            color: var(--text);
+            margin: 60px 0 30px;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: var(--border);
+            margin-left: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Topic Cards */
+        .topic-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .topic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .topic-number {
+            background: var(--bg);
+            color: var(--text);
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        h3 { margin: 10px 0 5px 0; color: var(--text); font-size: 1.25rem; }
+        
+        .question {
+            font-style: italic;
+            color: #6B7280;
+            margin-bottom: 20px;
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .input-group { margin-bottom: 15px; }
+        label { 
+            display: block; 
+            font-weight: 600; 
+            margin-bottom: 6px; 
+            font-size: 0.9rem;
+            color: #4B5563;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 70px;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        textarea::placeholder {
+            color: #9CA3AF;
+        }
+
+        /* Answer Key Styles */
+        .answer-key-section {
+            margin-top: 60px;
+        }
+
+        details {
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        summary {
+            padding: 18px 24px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text);
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+
+        summary:hover {
+            background-color: #F9FAFB;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 300;
+        }
+
+        details[open] summary {
+            border-bottom: 1px solid var(--border);
+            background-color: #F9FAFB;
+        }
+
+        details[open] summary::after {
+            content: '-';
+        }
+
+        .answer-content {
+            padding: 24px;
+            background: #ffffff;
+        }
+
+        .pee-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .pee-table th, .pee-table td {
+            text-align: left;
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .pee-table tr:last-child th, .pee-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .pee-table th {
+            background-color: #F3F4F6;
+            color: var(--text);
+            font-weight: 600;
+            width: 15%;
+            white-space: nowrap;
+        }
+        
+        .pee-table td {
+            color: #4B5563;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>The Giver: PEE Activity</h1>
+        <div class="subtitle">Chapters 1-15 • Analytical Writing Practice (B1+)</div>
+    </header>
+
+    <div class="intro-card">
+        <h3>📝 How to use this worksheet</h3>
+        <p>Use the <strong>PEE Method</strong> to build strong paragraphs. This structure will help you explain your ideas clearly.</p>
+        <div class="badge-container">
+            <div class="badge badge-p"><span>P</span> Point: State your main idea.</div>
+            <div class="badge badge-e"><span>E</span> Evidence: Use a quote or fact.</div>
+            <div class="badge badge-x"><span>E</span> Explain: Analyze why it matters.</div>
+        </div>
+    </div>
+
+    <!-- PART 1: TOPICS -->
+    <h2 class="section-title">Part 1: The Community (Chapters 1-5)</h2>
+    <div class="grid">
+        <!-- Topic 1 -->
+        <div class="topic-card">
+            <div class="topic-header"><span class="topic-number">Topic 1</span></div>
+            <h3>The Assignment System</h3>
+            <span class="question">Does the Assignment system give people freedom or take it away?</span>
+            <div class="input-group">
+                <label>Point</label>
+                <textarea placeholder="The Assignment system takes away freedom because..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Evidence</label>
+                <textarea placeholder="For example, when Jonas was selected..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Explain</label>
+                <textarea placeholder="This shows that citizens cannot choose..."></textarea>
+            </div>
+        </div>
+
+        <!-- Topic 2 -->
+        <div class="topic-card">
+            <div class="topic-header"><span class="topic-number">Topic 2</span></div>
+            <h3>Family Units</h3>
+            <span class="question">Are families in the community based on love or rules?</span>
+            <div class="input-group">
+                <label>Point</label>
+                <textarea placeholder="Families are created by rules, not love..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Evidence</label>
+                <textarea placeholder="The text says parents must apply..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Explain</label>
+                <textarea placeholder="Therefore, the community prioritizes order..."></textarea>
+            </div>
+        </div>
+
+        <!-- Topic 3 -->
+        <div class="topic-card">
+            <div class="topic-header"><span class="topic-number">Topic 3</span></div>
+            <h3>Precision of Language</h3>
+            <span class="question">Why does the community force people to use exact words?</span>
+            <div class="input-group">
+                <label>Point</label>
+                <textarea placeholder="The rule exists to control emotions..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Evidence</label>
+                <textarea placeholder="For instance, Jonas was corrected..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Explain</label>
+                <textarea placeholder="This prevents people from expressing..."></textarea>
+            </div>
+        </div>
+
+        <!-- Topic 4 -->
+        <div class="topic-card">
+            <div class="topic-header"><span class="topic-number">Topic 4</span></div>
+            <h3>The Release System</h3>
+            <span class="question">Does the community value individual human life?</span>
+            <div class="input-group">
+                <label>Point</label>
+                <textarea placeholder="The community treats life as disposable..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Evidence</label>
+                <textarea placeholder="When the twin was born, the father..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Explain</label>
+                <textarea placeholder="This suggests that conformity is..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- PART 2: TOPICS -->
+    <h2 class="section-title">Part 2: Growing Up (Chapters 6-10)</h2>
+    <div class="grid">
+        <!-- Topic 5 -->
+        <div class="topic-card">
+            <div class="topic-header"><span class="topic-number">Topic 5 (Ch 6)</span></div>
+            <h3>Loss of Childhood</h3>
+            <span class="question">How does the Ceremony of Twelve change a child's life?</span>
+            <div class="input-group">
+                <label>Point</label>
+                <textarea placeholder="The Ceremony marks the end of childhood..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Evidence</label>
+                <textarea placeholder="The Chief Elder thanked them for..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Explain</label>
+                <textarea placeholder="Consequently, they must focus on work..."></textarea>
+            </div>
+        </div>
+
+        <!-- Topic 6 (Ch 8) -->
+        <div class="topic-card">
+            <div class="topic-header"><span class="topic-number">Topic 6 (Ch 8)</span></div>
+            <h3>Isolation</h3>
+            <span class="question">Why must the Receiver of Memory be alone?</span>
+            <div class="input-group">
+                <label>Point</label>
+                <textarea placeholder="The Receiver must be isolated because..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Evidence</label>
+                <textarea placeholder="Jonas was told he would be 'apart'..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Explain</label>
+                <textarea placeholder="This shows that wisdom creates distance..."></textarea>
+            </div>
+        </div>
+
+        <!-- Topic 7 (Ch 9) -->
+        <div class="topic-card">
+            <div class="topic-header"><span class="topic-number">Topic 7 (Ch 9)</span></div>
+            <h3>Permission to Lie</h3>
+            <span class="question">How does the rule "You may lie" change Jonas?</span>
+            <div class="input-group">
+                <label>Point</label>
+                <textarea placeholder="This rule destroys Jonas's trust..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Evidence</label>
+                <textarea placeholder="He wondered if adults also lie..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Explain</label>
+                <textarea placeholder="As a result, he feels separated..."></textarea>
+            </div>
+        </div>
+
+        <!-- Topic 8 (Ch 10) -->
+        <div class="topic-card">
+            <div class="topic-header"><span class="topic-number">Topic 8 (Ch 10)</span></div>
+            <h3>Access to Knowledge</h3>
+            <span class="question">Why are books forbidden to normal citizens?</span>
+            <div class="input-group">
+                <label>Point</label>
+                <textarea placeholder="Books are forbidden to keep people..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Evidence</label>
+                <textarea placeholder="Jonas saw shelves full of books..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Explain</label>
+                <textarea placeholder="If citizens had knowledge, they might..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- PART 3: TOPICS -->
+    <h2 class="section-title">Part 3: The Memories (Chapters 11-15)</h2>
+    <div class="grid">
+        <!-- Topic 9 (Ch 11) -->
+        <div class="topic-card">
+            <div class="topic-header"><span class="topic-number">Topic 9 (Ch 11)</span></div>
+            <h3>Sameness vs. Nature</h3>
+            <span class="question">Why did the community get rid of snow and hills?</span>
+            <div class="input-group">
+                <label>Point</label>
+                <textarea placeholder="They removed nature to ensure efficiency..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Evidence</label>
+                <textarea placeholder="The Giver explained Climate Control..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Explain</label>
+                <textarea placeholder="This proves they value practicality over..."></textarea>
+            </div>
+        </div>
+
+        <!-- Topic 10 (Ch 12) -->
+        <div class="topic-card">
+            <div class="topic-header"><span class="topic-number">Topic 10 (Ch 12)</span></div>
+            <h3>Seeing Beyond</h3>
+            <span class="question">What does the absence of color represent?</span>
+            <div class="input-group">
+                <label>Point</label>
+                <textarea placeholder="No color means no choice..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Evidence</label>
+                <textarea placeholder="Jonas learned they 'relinquished color'..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Explain</label>
+                <textarea placeholder="Without color, life is safe but dull..."></textarea>
+            </div>
+        </div>
+
+        <!-- Topic 11 (Ch 13) -->
+        <div class="topic-card">
+            <div class="topic-header"><span class="topic-number">Topic 11 (Ch 13)</span></div>
+            <h3>Safety vs. Freedom</h3>
+            <span class="question">Why does the community fear making choices?</span>
+            <div class="input-group">
+                <label>Point</label>
+                <textarea placeholder="They believe choices are dangerous..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Evidence</label>
+                <textarea placeholder="Jonas asked 'What if they made the wrong choice?'..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Explain</label>
+                <textarea placeholder="Therefore, safety is more important than..."></textarea>
+            </div>
+        </div>
+
+        <!-- Topic 12 (Ch 14) -->
+        <div class="topic-card">
+            <div class="topic-header"><span class="topic-number">Topic 12 (Ch 14)</span></div>
+            <h3>The Burden of Pain</h3>
+            <span class="question">Why must one person hold all the pain?</span>
+            <div class="input-group">
+                <label>Point</label>
+                <textarea placeholder="One person holds pain to protect others..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Evidence</label>
+                <textarea placeholder="The Giver said 'It gives us wisdom'..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Explain</label>
+                <textarea placeholder="Without this pain, the community would..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- ANSWER KEY SECTION -->
+    <h2 class="section-title">Teacher's Answer Key</h2>
+    <p style="text-align: center; margin-bottom: 30px; color: #666;">Click on a topic below to reveal the model PEE paragraph.</p>
+
+    <div class="answer-key-section">
+        
+        <!-- Key 1 -->
+        <details>
+            <summary>1. The Assignment System</summary>
+            <div class="answer-content">
+                <table class="pee-table">
+                    <tr><th>Point</th><td>The Assignment system takes away personal freedom because the Elders choose everyone's future.</td></tr>
+                    <tr><th>Evidence</th><td>"Jonas had been selected, not assigned."</td></tr>
+                    <tr><th>Explain</th><td>This shows that citizens have no choice in their lives. The community puts stability above individual happiness.</td></tr>
+                </table>
+            </div>
+        </details>
+
+        <!-- Key 2 -->
+        <details>
+            <summary>2. Family Units</summary>
+            <div class="answer-content">
+                <table class="pee-table">
+                    <tr><th>Point</th><td>Families are artificial and based on rules, not love.</td></tr>
+                    <tr><th>Evidence</th><td>"Jonas's parents applied for a child."</td></tr>
+                    <tr><th>Explain</th><td>This proves that family is an administrative job. Consequently, there are no messy emotions to disturb the peace.</td></tr>
+                </table>
+            </div>
+        </details>
+
+        <!-- Key 3 -->
+        <details>
+            <summary>3. Precision of Language</summary>
+            <div class="answer-content">
+                <table class="pee-table">
+                    <tr><th>Point</th><td>Exact language stops people from feeling or expressing strong emotions.</td></tr>
+                    <tr><th>Evidence</th><td>Jonas was corrected for saying "starving."</td></tr>
+                    <tr><th>Explain</th><td>Therefore, if people cannot use strong words, they cannot feel strong pain or joy, keeping the community safe.</td></tr>
+                </table>
+            </div>
+        </details>
+
+        <!-- Key 4 -->
+        <details>
+            <summary>4. The Release System</summary>
+            <div class="answer-content">
+                <table class="pee-table">
+                    <tr><th>Point</th><td>The community does not value individual life if it breaks the rules of Sameness.</td></tr>
+                    <tr><th>Evidence</th><td>The father released the smaller twin.</td></tr>
+                    <tr><th>Explain</th><td>This suggests that being useful and the same is more important than being alive.</td></tr>
+                </table>
+            </div>
+        </details>
+
+        <!-- Key 5 -->
+        <details>
+            <summary>5. Loss of Childhood (Ch 6)</summary>
+            <div class="answer-content">
+                <table class="pee-table">
+                    <tr><th>Point</th><td>The Ceremony of Twelve marks the official end of childhood and the start of a controlled adult life.</td></tr>
+                    <tr><th>Evidence</th><td>The Chief Elder said, "I thank you for your childhood."</td></tr>
+                    <tr><th>Explain</th><td>This indicates that childhood is just a temporary phase. As a result, they must now focus entirely on working for the community.</td></tr>
+                </table>
+            </div>
+        </details>
+
+        <!-- Key 6 -->
+        <details>
+            <summary>6. Isolation (Ch 8)</summary>
+            <div class="answer-content">
+                <table class="pee-table">
+                    <tr><th>Point</th><td>The Receiver must be isolated because holding the memories makes him different from everyone else.</td></tr>
+                    <tr><th>Evidence</th><td>Jonas was told he would be "apart, separate" from his friends.</td></tr>
+                    <tr><th>Explain</th><td>Because he knows the truth of the past, he cannot relate to ordinary citizens. Therefore, loneliness is the price of wisdom.</td></tr>
+                </table>
+            </div>
+        </details>
+
+        <!-- Key 7 -->
+        <details>
+            <summary>7. Permission to Lie (Ch 9)</summary>
+            <div class="answer-content">
+                <table class="pee-table">
+                    <tr><th>Point</th><td>The rule allowing Jonas to lie destroys his trust in his community.</td></tr>
+                    <tr><th>Evidence</th><td>Jonas wondered if "others—adults—had the power to lie?"</td></tr>
+                    <tr><th>Explain</th><td>Consequently, he realizes that his entire reality might be fake, separating him mentally from his family.</td></tr>
+                </table>
+            </div>
+        </details>
+
+        <!-- Key 8 -->
+        <details>
+            <summary>8. Access to Knowledge (Ch 10)</summary>
+            <div class="answer-content">
+                <table class="pee-table">
+                    <tr><th>Point</th><td>Books are forbidden to keep citizens ignorant and compliant.</td></tr>
+                    <tr><th>Evidence</th><td>Jonas saw books filling the shelves, which he had never seen before.</td></tr>
+                    <tr><th>Explain</th><td>If citizens had access to history and knowledge, they might question the rules. Therefore, ignorance is used to maintain control.</td></tr>
+                </table>
+            </div>
+        </details>
+
+        <!-- Key 9 -->
+        <details>
+            <summary>9. Sameness vs Nature (Ch 11)</summary>
+            <div class="answer-content">
+                <table class="pee-table">
+                    <tr><th>Point</th><td>The community removed nature, like snow and hills, to make transportation and agriculture efficient.</td></tr>
+                    <tr><th>Evidence</th><td>The Giver explained that "Climate Control" made things practical.</td></tr>
+                    <tr><th>Explain</th><td>This proves that they value convenience and safety over the beauty and excitement of the natural world.</td></tr>
+                </table>
+            </div>
+        </details>
+
+        <!-- Key 10 -->
+        <details>
+            <summary>10. Seeing Beyond (Ch 12)</summary>
+            <div class="answer-content">
+                <table class="pee-table">
+                    <tr><th>Point</th><td>The absence of color represents the absence of choice and deep emotion.</td></tr>
+                    <tr><th>Evidence</th><td>The Giver said they "relinquished color" when they chose Sameness.</td></tr>
+                    <tr><th>Explain</th><td>Without color, the world is dull but safe. Consequently, no one can make a wrong choice based on appearance.</td></tr>
+                </table>
+            </div>
+        </details>
+
+        <!-- Key 11 -->
+        <details>
+            <summary>11. Safety vs Freedom (Ch 13)</summary>
+            <div class="answer-content">
+                <table class="pee-table">
+                    <tr><th>Point</th><td>The community fears freedom because they believe people will make dangerous mistakes.</td></tr>
+                    <tr><th>Evidence</th><td>Jonas asked, "What if they made the wrong choice?"</td></tr>
+                    <tr><th>Explain</th><td>Therefore, the system protects people from their own bad decisions, but it costs them their freedom.</td></tr>
+                </table>
+            </div>
+        </details>
+
+        <!-- Key 12 -->
+        <details>
+            <summary>12. The Burden of Pain (Ch 14)</summary>
+            <div class="answer-content">
+                <table class="pee-table">
+                    <tr><th>Point</th><td>One person must hold the pain so the rest of the community can live in shallow happiness.</td></tr>
+                    <tr><th>Evidence</th><td>The Giver said, "It gives us wisdom," regarding the pain.</td></tr>
+                    <tr><th>Explain</th><td>Without remembering pain, the community would repeat past mistakes (like war). The Receiver sacrifices his happiness for their safety.</td></tr>
+                </table>
+            </div>
+        </details>
+
+    </div>
+
+</div>
+
+</body>
+</html>
